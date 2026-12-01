@@ -11,6 +11,7 @@ const SECTIONS = [
   { href: "#/judges", icon: "i-user", ne: "न्यायाधीश", en: "Judges", d: "इजलासमा सूचीकृत र निर्णित मुद्दाको गणना" },
   { href: "#/assistant", icon: "i-spark", ne: "AI सहायक", en: "AI assistant", d: "स्रोत-उद्धरणसहित अनुसन्धान र तयारी" },
   { href: "#/draft", icon: "i-pen", ne: "मस्यौदा", en: "Drafting", d: "बहस नोट, धरौटी निवेदन, पुनरावेदन — सम्पादनयोग्य" },
+  { href: "#/tools", icon: "i-tools", ne: "औजार", en: "Tools", d: "मेरा मुद्दा, वि.सं.↔ई.सं. र म्याद, उद्धरण जाँच, प्रीति→युनिकोड" },
   { href: "#/research", icon: "i-compass", ne: "अनुसन्धान", en: "Research", d: "दफा र नजिर खोज्ने चरणबद्ध कार्यपत्र" },
   { href: "#/consult", icon: "i-chat", ne: "सल्लाह", en: "Ask a question", d: "आम नागरिकका लागि कानुनी जानकारी" },
   { href: "#/lawyers", icon: "i-users", ne: "वकिल", en: "Find a lawyer", d: "दर्ता भएका वकिल खोज्नुहोस्, परामर्श माग्नुहोस्" },
@@ -80,6 +81,8 @@ addRoute("home", /^\/?$/, async () => {
     </div>
   </section>
 
+  <div id="homeExtras"></div>
+
   ${top.length ? `<section class="home-today panel">
     <div class="ht-head">
       <div><span class="live"><i></i>ताजा</span><h2>${fmtDate(latest)} को पेसी</h2></div>
@@ -111,6 +114,9 @@ addRoute("home", /^\/?$/, async () => {
   </section>`;
 
   countUp(app);
+  // extra blocks other modules add to the home page (e.g. "my cases")
+  const ex = document.getElementById("homeExtras");
+  Promise.all((window.HOME_EXTRAS || []).map(f => optional(Promise.resolve(f())))).then(parts => { if (ex.isConnected) ex.innerHTML = parts.filter(Boolean).join(""); });
   document.getElementById("hsearch").onsubmit = e => {
     e.preventDefault();
     const q = document.getElementById("hq").value.trim();
