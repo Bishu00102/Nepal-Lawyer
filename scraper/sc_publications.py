@@ -325,7 +325,14 @@ def main():
 
     s = requests.Session()
     s.headers["User-Agent"] = UA
-    items = fetch_listing(s)
+    try:
+        items = fetch_listing(s)
+    except RuntimeError as e:
+        # Supreme Court site down: skip this run rather than failing the whole daily job.
+        # The next run picks up whatever was published in the meantime.
+        log(f"skipped: {e}")
+        print("::warning::Supreme Court homepage not reachable, publications skipped this run", flush=True)
+        return
     log(f"{len(items)} documents listed on the homepage")
     now = time.strftime("%Y-%m-%d %H:%M:%S")
     for it in items:

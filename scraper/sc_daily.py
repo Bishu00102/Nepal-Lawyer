@@ -357,10 +357,18 @@ def main():
             cli = Client(code, args.delay)
         except Exception as e:
             log(f"{code}: cannot open ({e})")
+            print(f"::warning::{code}: court site not reachable, skipped this run", flush=True)
             continue
         kind = "SC" if code == "SC" else "special" if code == "SPC" else "high"
         con.execute("INSERT OR REPLACE INTO courts VALUES (?,?,?)", (code, cli.name, kind))
-        start = args.date or cli.today_bs()
+        try:
+            start = args.date or cli.today_bs()
+        except Exception as e:
+            # The court's site is down right now. Skip it: the next scheduled run re-scrapes
+            # the last few days, so nothing is lost, and the other courts still update.
+            log(f"{code}: skipped, site not reachable ({e})")
+            print(f"::warning::{code}: court site not reachable, skipped this run", flush=True)
+            continue
         log(f"== {code} {cli.name} (today {start})")
         day = start
         for _ in range(args.days):
