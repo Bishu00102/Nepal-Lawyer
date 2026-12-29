@@ -392,3 +392,14 @@ main.wrap:has(.home-hero) { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) { .fcard, .live i { animation: none; } * { transition: none !important; } }
 /* keep all 12 tabs visible on laptops: drop the English line before the tabs overflow */
 @media (max-width: 1380px) { .tabs a > span:last-child { display: none; } .tabs a .ic { grid-row: 1; } .tabs a { padding: 8px 9px; } }
+
+/* ---------- tools ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.tool-grid .panel { margin: 0; }
+.date-card { display: grid; gap: 2px; margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.date-card b { font-size: 20px; color: var(--ink); }
+.mycases-home .ht-head h2 { margin-left: 4px; }
+.mycases-home .ht-head .ic { color: var(--gold); vertical-align: -4px; }
+.chip .x { padding: 0 0 0 4px; font-size: 12px; }
+@media (max-width: 1500px) { .tabs a > span:last-child { display: none; } .tabs a .ic { grid-row: 1; } .tabs a { padding: 8px 8px; } }
